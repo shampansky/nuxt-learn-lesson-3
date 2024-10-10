@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import type { Post } from '~/repository/posts';
-
   const { params } = useRoute();
   const id = params.id as string;
-  const post = await useNaiveFetch<Post>(`/posts/${id}`);
+  const { $api } = useNuxtApp();
+  const post = dataOrFail(await useAsyncData(() => $api.posts.one(id)));
 
   // of course it can be better: place images & comment to dedicated components
   const [ comments, images ] = await Promise.all([

@@ -1,27 +1,51 @@
 <script setup lang="ts">
-  const form = reactive({
-    url: '',
-    title: '',
-    content: ''
-  })
+  const { $api } = useNuxtApp();
 
-  async function tryAdd(){
-    try{
-      const res = await useNuxtApp().$api.posts.add(form);
-    }
-    catch(e){
-      // 422 or
-    }
+  const titles = {
+    '11111': 'Some',
+    '22222': 'Other',
+    '33333': 'Tired to select'
   }
+
+  const { form, send, errors, pending } = useForm(
+    $api.posts.add,
+    {
+      url: '',
+      title: '11111',
+      content: ''
+    },
+    function(post){
+      navigateTo({ name: 'posts-id', params: { id: post.id } } )
+    }
+  );
+
+
+
 </script> 
 <template>
   <div>
     <h1>Create post</h1>
     <form>
-      Url: <input type="text" v-model="form.url" /><br>
-      Title: <input type="text" v-model="form.title" /><br>
-      Content: <input type="text" v-model="form.content" /><br>
-      <button @click.prevent="tryAdd">Send</button>
+      <div>
+        Url: <input type="text" v-model="form.url" /><br>
+        <div>{{ errors.url }}</div>
+      </div>
+      <div>
+        Title:
+        <select v-model="form.title">
+          <option v-for="item,key in titles" :value="key">{{ item }}</option>
+        </select>
+        <div>{{ errors.title }}</div>
+      </div>
+      <div v-if="false">
+        Title: <input type="text" v-model="form.title" /><br>
+        <div>{{ errors.title }}</div>
+      </div>
+      <div>
+        Content: <input type="text" v-model="form.content" /><br>
+        <div>{{ errors.content }}</div>
+      </div>
+      <button @click.prevent="send" :disabled="pending">Send</button>
     </form>
   </div>
 </template>

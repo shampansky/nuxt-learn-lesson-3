@@ -9,7 +9,7 @@ export function createPostsRepository(appFetch: typeof $fetch){
       return appFetch<Post>(`/posts/${id}`); 
     },
     add(body: PostStore){
-      return appFetch<true>('/posts', {
+      return appFetch<Post>('/posts', {
         method: 'post',
         body
       });

@@ -1,28 +1,30 @@
 <script setup lang="ts">
-  const form = reactive({
-    login: '',
-    password: ''
-  })
-
-  async function tryLogin(){
-    try{
-      const res = await useNuxtApp().$api.auth.login(form);
-
+  const { $api } = useNuxtApp();
+  const { pending, send, form, errors } = useForm(
+    $api.auth.login,
+    {
+      login: '',
+      password: ''
+    },
+    function(res){
       localStorage.setItem('AUTH', res.token);
       document.location = '/';
     }
-    catch(e){
-      // 422 or
-    }
-  }
+  )
 </script> 
 <template>
   <div>
     <h1>Enter to site</h1>
     <form>
-      Login: <input type="text" v-model="form.login" /><br>
-      Password: <input type="password" v-model="form.password" /><br>
-      <button @click.prevent="tryLogin">Send</button>
+      <div>
+        Login: <input type="text" v-model="form.login" />
+        <div>{{ errors.login }}</div>
+      </div>
+      <div>
+        Password: <input type="password" v-model="form.password" />
+        <div>{{ errors.password }}</div>
+      </div>
+      <button @click.prevent="send" :disabled="pending">Send</button>
     </form>
   </div>
 </template>

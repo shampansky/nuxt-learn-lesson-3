@@ -4,7 +4,7 @@ import { createPostsRepository } from "~/repository/posts";
 export default defineNuxtPlugin({
   name: 'fetch',
   parallel: true,
-  async setup(){
+  async setup(nuxtApp){
     const config = useRuntimeConfig();
 
     const appFetch = $fetch.create({
@@ -22,7 +22,10 @@ export default defineNuxtPlugin({
        
       },
       async onResponseError({ response }) {
-        
+        if(response.status == 401){
+          nuxtApp.runWithContext(() => navigateTo('/auth/login'));
+          // mb with real page reload
+        }
       }
     });
 

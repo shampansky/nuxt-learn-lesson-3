@@ -1,6 +1,6 @@
 <script setup lang="ts">
-
-  const { data, error } = await useAsyncData(() => useNuxtApp().$api.posts.all());
+const { $api } = useNuxtApp();
+const posts = dataOrFail(await useAsyncData(() => $api.posts.all()));
   
   /*
     useFetch('a') ==logical=equals== useAsyncData(() => $fetch('a'))    
@@ -9,8 +9,8 @@
 <template>
   <div>
     <h1>Blog</h1>
-    <ul v-if="data">
-      <li v-for="post in data">
+    <ul>
+      <li v-for="post in posts">
         <NuxtLink :to="`/posts/${post.id}`">{{ post.title }}</NuxtLink>
       </li>
       <li><NuxtLink :to="`/posts/0`">Wrong Sample</NuxtLink></li>
